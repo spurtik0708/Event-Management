@@ -6,7 +6,8 @@ College event discovery and registration.
 ![Author](https://img.shields.io/badge/author-Spurthik%20Gurram-blue)
 
 ## Live demo
-See portfolio: https://spurthik.onrender.com/
+Live: https://spurtik0708.github.io/Event-Management/upgraded.html
+Portfolio: https://spurthik.onrender.com/
 
 ## Features
 - Search + category filter
