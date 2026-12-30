@@ -19,7 +19,7 @@ input,select{padding:12px;border-radius:12px;border:1px solid #334155;background
 <div class=card><h2>Participant</h2><p class=meta>Search and register</p><button onclick="setRole('participant')">Continue as Participant</button></div></div>
 <div id=org class=card style="display:none"><h2>Organiser Dashboard</h2>
 <input id=nt placeholder="Title"><select id=nc><option>Tech</option><option>Culture</option><option>Sports</option></select>
-<input id=nd type=date><input id=nv placeholder="Venue"><button onclick="createEvent()">Create Event</button>
+<input id=nd type=date><input id=nv placeholder="Venue"><button id=createBtn type=button>Create Event</button>
 <p id=msg></p></div>
 <div style="margin-top:20px"><input id=q placeholder="Search events" oninput="draw()">
 <select id=cat onchange="draw()"><option>All</option><option>Tech</option><option>Culture</option><option>Sports</option></select>
@@ -40,4 +40,4 @@ list.innerHTML=ev.filter(e=>(cat.value=='All'||e.c==cat.value)&&e.t.toLowerCase(
 .map(e=>`<div class=card><span class=badge>${e.c}</span><h2>${e.t}</h2><p class=meta>${e.d} · ${e.v}</p>
 <button onclick="register('${e.t.replace(/'/g,"\\'")}')">${reg.includes(e.t)?'Registered ✓ (tap to cancel)':'Register'}</button>
 ${role=='organiser'?`<button onclick="del('${e.t.replace(/'/g,"\\'")}')">Delete</button>`:''}</div>`).join('')||'<p>No events found</p>'}
-draw()</script>
+document.getElementById('createBtn').addEventListener('click',createEvent);draw()</script>
