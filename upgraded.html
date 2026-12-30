@@ -21,21 +21,23 @@ input,select{padding:12px;border-radius:12px;border:1px solid #334155;background
 <input id=nt placeholder="Title"><select id=nc><option>Tech</option><option>Culture</option><option>Sports</option></select>
 <input id=nd type=date><input id=nv placeholder="Venue"><button id=createBtn type=button>Create Event</button>
 <p id=msg></p></div>
-<div style="margin-top:20px"><input id=q placeholder="Search events" oninput="draw()">
+<div id=tools style="margin-top:20px;display:none"><input id=q placeholder="Search events" oninput="draw()">
 <select id=cat onchange="draw()"><option>All</option><option>Tech</option><option>Culture</option><option>Sports</option></select>
 <button onclick="resetDemo()">Reset demo data</button></div>
-<div class=grid id=list></div></main>
+<div class=grid id=list style="display:none"></div><button id=switchBtn style="display:none" onclick="switchRole()">Switch role</button></main>
 <script>
 let seed=[{t:'Hackathon',c:'Tech',d:'2027-01-10',v:'Main Auditorium'},{t:'Cultural Fest',c:'Culture',d:'2027-02-01',v:'Open Ground'},{t:'Cricket Tournament',c:'Sports',d:'2027-03-01',v:'College Ground'}];
 let ev=JSON.parse(localStorage.ev2||JSON.stringify(seed)),reg=JSON.parse(localStorage.reg2||'[]'),role=localStorage.role2||'';
 function save(){localStorage.ev2=JSON.stringify(ev);localStorage.reg2=JSON.stringify(reg)}
-function setRole(r){role=r;localStorage.role2=r;org.style.display=r=='organiser'?'block':'none';draw()}
+function setRole(r){role=r;localStorage.role2=r;draw()} function switchRole(){role='';localStorage.role2='';draw()}
 function createEvent(){let T=document.getElementById('nt');if(!T.value.trim()){document.getElementById('msg').textContent='Enter a title';return}ev.push({t:T.value.trim(),c:document.getElementById('nc').value,d:document.getElementById('nd').value||'TBD',v:document.getElementById('nv').value||'TBD'});T.value='';document.getElementById('msg').textContent='Event created ✓';save();draw()}
 function register(t){reg=reg.includes(t)?reg.filter(x=>x!=t):[...reg,t];save();draw()}
 function del(t){ev=ev.filter(e=>e.t!=t);save();draw()}
 function resetDemo(){ev=seed;reg=[];save();draw()}
 function draw(){sEv.textContent=ev.length;sReg.textContent=reg.length;sRole.textContent=role||'-';
 org.style.display=role=='organiser'?'block':'none';
+roles.style.display=role?'none':'grid';tools.style.display=role?'block':'none';
+list.style.display=role?'grid':'none';switchBtn.style.display=role?'inline-block':'none';
 list.innerHTML=ev.filter(e=>(cat.value=='All'||e.c==cat.value)&&e.t.toLowerCase().includes(q.value.toLowerCase()))
 .map(e=>`<div class=card><span class=badge>${e.c}</span><h2>${e.t}</h2><p class=meta>${e.d} · ${e.v}</p>
 <button onclick="register('${e.t.replace(/'/g,"\\'")}')">${reg.includes(e.t)?'Registered ✓ (tap to cancel)':'Register'}</button>
