@@ -30,8 +30,7 @@ let seed=[{t:'Hackathon',c:'Tech',d:'2027-01-10',v:'Main Auditorium'},{t:'Cultur
 let ev=JSON.parse(localStorage.ev2||JSON.stringify(seed)),reg=JSON.parse(localStorage.reg2||'[]'),role=localStorage.role2||'';
 function save(){localStorage.ev2=JSON.stringify(ev);localStorage.reg2=JSON.stringify(reg)}
 function setRole(r){role=r;localStorage.role2=r;org.style.display=r=='organiser'?'block':'none';draw()}
-function createEvent(){if(!nt.value.trim()){msg.textContent='Enter a title';return}
-ev.push({t:nt.value.trim(),c:nc.value,d:nd.value||'TBD',v:nv.value||'TBD'});nt.value='';msg.textContent='Event created ✓';save();draw()}
+function createEvent(){let T=document.getElementById('nt');if(!T.value.trim()){document.getElementById('msg').textContent='Enter a title';return}ev.push({t:T.value.trim(),c:document.getElementById('nc').value,d:document.getElementById('nd').value||'TBD',v:document.getElementById('nv').value||'TBD'});T.value='';document.getElementById('msg').textContent='Event created ✓';save();draw()}
 function register(t){reg=reg.includes(t)?reg.filter(x=>x!=t):[...reg,t];save();draw()}
 function del(t){ev=ev.filter(e=>e.t!=t);save();draw()}
 function resetDemo(){ev=seed;reg=[];save();draw()}
