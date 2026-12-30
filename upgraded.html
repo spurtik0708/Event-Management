@@ -40,6 +40,6 @@ roles.style.display=role?'none':'grid';tools.style.display=role?'block':'none';
 list.style.display=role?'grid':'none';switchBtn.style.display=role?'inline-block':'none';
 list.innerHTML=ev.filter(e=>(cat.value=='All'||e.c==cat.value)&&e.t.toLowerCase().includes(q.value.toLowerCase()))
 .map(e=>`<div class=card><span class=badge>${e.c}</span><h2>${e.t}</h2><p class=meta>${e.d} · ${e.v}</p>
-<button onclick="register('${e.t.replace(/'/g,"\\'")}')">${reg.includes(e.t)?'Registered ✓ (tap to cancel)':'Register'}</button>
+${role=='participant'?`<button onclick="register('${e.t}')">${reg.includes(e.t)?'Registered ✓':'Participate'}</button>`:''}
 ${role=='organiser'?`<button onclick="del('${e.t.replace(/'/g,"\\'")}')">Delete</button>`:''}</div>`).join('')||'<p>No events found</p>'}
 document.getElementById('createBtn').addEventListener('click',createEvent);draw()</script>
