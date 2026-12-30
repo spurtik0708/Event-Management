@@ -10,7 +10,16 @@ input,select{padding:13px;border-radius:12px;border:1px solid #334155;background
 .meta{color:#a5b4fc}</style>
 <header class=hero><div class=wrap><span class=badge>College Events</span>
 <h1>Event Management</h1><p>Discover, search and register for events.</p></div></header>
-<main class=wrap><input id=q placeholder="Search events" oninput="draw()">
+<main class=wrap>
+<div class=grid id=roles>
+<div class=card><h2>Event Organiser</h2><p class=meta>Create and manage events</p>
+<button onclick="role('organiser')">Continue as Organiser</button></div>
+<div class=card><h2>Participant</h2><p class=meta>Discover and register for events</p>
+<button onclick="role('participant')">Continue as Participant</button></div></div>
+<div id=org style="display:none" class=card><h2>Organiser Dashboard</h2>
+<input id=nt placeholder="Event title"><select id=nc><option>Tech</option><option>Culture</option><option>Sports</option></select>
+<input id=nd type=date><button onclick="createEvent()">Create Event</button></div>
+<p id=who></p><input id=q placeholder="Search events" oninput="draw()">
 <select id=cat onchange="draw()"><option>All</option><option>Tech</option><option>Culture</option><option>Sports</option></select>
 <div class=grid id=list></div></main>
 <script>let ev=[{t:'Hackathon',c:'Tech',d:'2027-01-10',v:'Main Auditorium'},{t:'Cultural Fest',c:'Culture',d:'2027-02-01',v:'Open Ground'},{t:'Cricket Tournament',c:'Sports',d:'2027-03-01',v:'College Ground'}];
@@ -18,4 +27,6 @@ let reg=JSON.parse(localStorage.reg||'[]');
 function draw(){list.innerHTML=ev.filter(e=>(cat.value=='All'||e.c==cat.value)&&e.t.toLowerCase().includes(q.value.toLowerCase()))
 .map(e=>`<div class=card><span class=badge>${e.c}</span><h2>${e.t}</h2><p class=meta>${e.d} · ${e.v}</p>
 <button onclick="register('${e.t}')">${reg.includes(e.t)?'Registered ✓':'Register'}</button></div>`).join('')||'<p>No events found</p>'}
+function role(r){who.textContent='Role: '+r;org.style.display=r=='organiser'?'block':'none';roles.style.display='none'}
+function createEvent(){if(!nt.value)return;ev.push({t:nt.value,c:nc.value,d:nd.value||'TBD',v:'TBD'});draw()}
 function register(t){if(!reg.includes(t))reg.push(t);localStorage.reg=JSON.stringify(reg);draw()}draw()</script>
