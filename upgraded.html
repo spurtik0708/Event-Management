@@ -1,0 +1,8 @@
+<!doctype html><title>Event Management Advanced</title><style>body{font-family:system-ui;max-width:900px;margin:auto;padding:24px}.card{border:1px solid #ddd;padding:16px;margin:12px 0;border-radius:12px}</style>
+<h1>Event Management Advanced</h1><input id=q placeholder="Search events" oninput="draw()">
+<select id=cat onchange="draw()"><option>All</option><option>Tech</option><option>Culture</option><option>Sports</option></select><div id=list></div>
+<script>let ev=[{t:'Hackathon',c:'Tech',d:'2027-01-10'},{t:'Cultural Fest',c:'Culture',d:'2027-02-01'},{t:'Cricket Tournament',c:'Sports',d:'2027-03-01'}];
+let reg=JSON.parse(localStorage.reg||'[]');
+function draw(){list.innerHTML=ev.filter(e=>(cat.value=='All'||e.c==cat.value)&&e.t.toLowerCase().includes(q.value.toLowerCase()))
+.map(e=>`<div class=card><b>${e.t}</b> · ${e.c} · ${e.d}<br><button onclick="register('${e.t}')">${reg.includes(e.t)?'Registered ✓':'Register'}</button></div>`).join('')}
+function register(t){if(!reg.includes(t))reg.push(t);localStorage.reg=JSON.stringify(reg);draw()}draw()</script>
